@@ -1,11 +1,44 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ExternalLink, Github, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import vicePalmSunset from "@/assets/vice-palm-sunset.jpg";
+import viceOceanDrive from "@/assets/vice-ocean-drive.jpg";
+import viceCausewayDusk from "@/assets/vice-causeway-dusk.jpg";
+import viceSkyline from "@/assets/vice-skyline.jpg";
+import viceMiamiSunset from "@/assets/vice-miami-sunset.jpg";
+
+interface Project {
+  id: number;
+  title: string;
+  tagline?: string;
+  shortDescription: string;
+  fullDescription: string;
+  technologies: string[];
+  github: string;
+  demo?: string;
+  githubLabel?: string;
+  demoLabel?: string;
+  status: string;
+  backdrop: string;
+  spanClass: string;
+}
 
 const Projects = () => {
-  const [selectedProject, setSelectedProject] = useState(null);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
-  const projects = [
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSelectedProject(null);
+      }
+    };
+    if (selectedProject) {
+      window.addEventListener("keydown", handleKeyDown);
+    }
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedProject]);
+
+  const projects: Project[] = [
     {
       id: 1,
       title: "Seamless Legal Support for India Powered by AI",
@@ -14,20 +47,28 @@ const Projects = () => {
       technologies: ["Next.js", "TypeScript", "Neon DB", "Cloudinary", "AWS", "Google API"],
       github: "https://github.com/Arnabdas123456/HexaLaw.git",
       demo: "https://justiceia-ai.netlify.app/",
-      status: "Production"
+      status: "Production",
+      backdrop: vicePalmSunset,
+      spanClass: "md:col-span-7 min-h-[24rem]"
     },
-
     {
       id: 2,
-      title: "Object Detection (YOLOv3)",
-      shortDescription: "Real-time object detection with YOLOv3 in Python",
-      fullDescription: "A real-time object detection pipeline using YOLOv3 with OpenCV(cv2) and NumPy. Includes multi-scale detection, confidence filtering, and Non-Max Suppression (NMS). Supports image/video streams, custom class labels, and threshold tuning via CLI.",
-      technologies: ["Python", "YOLOv3", "Numpy", "OpenCV(cv2)"],
-      github: "https://github.com/Arnabdas123456/Object-detection.git",
-      // demo: "https://chat.example.com",
-      status: "Beta"
+      title: "WorkIvo Job Portal Website",
+      shortDescription: "A modern full-stack job portal for connecting job seekers and employers.",
+      fullDescription: "A full-stack job portal website built with Next.js and React, allowing users to explore job opportunities and manage their job search experience. The application uses TypeScript for type safety, Tailwind CSS for responsive UI design, Drizzle ORM for database operations, and MySQL for data storage.",
+      technologies: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Drizzle ORM",
+        "MySQL"
+      ],
+      github: "https://github.com/Arnabdas123456/Job-Portal-Website",
+      status: "Beta",
+      backdrop: viceOceanDrive,
+      spanClass: "md:col-span-5 min-h-[24rem]"
     },
-
     {
       id: 3,
       title: "Journey Cusine",
@@ -36,137 +77,241 @@ const Projects = () => {
       technologies: ["React", "JavaScript", "Node.js", "Express.js", "Mongo DB", "AWS"],
       github: "https://github.com/Arnabdas123456/JourneyCusine",
       demo: "https://journey-cusine.vercel.app/",
-      status: "Production"
+      status: "Production",
+      backdrop: viceCausewayDusk,
+      spanClass: "md:col-span-6 min-h-[24rem]"
+    },
+    {
+      id: 4,
+      title: "Stock Market Price Analysis",
+      shortDescription: "A stock market analysis project for exploring and visualizing historical stock price data.",
+      fullDescription: "A stock market price analysis project focused on analyzing historical stock data, identifying price trends, and visualizing market movements. The project applies data analysis and visualization techniques to help understand stock price behavior and market patterns.",
+      technologies: [
+        "Python",
+        "Pandas",
+        "NumPy",
+        "Matplotlib"
+      ],
+      github: "https://github.com/Arnabdas123456/Stock-Market-Price-Analysis-",
+      status: "Beta",
+      backdrop: viceSkyline,
+      spanClass: "md:col-span-6 min-h-[24rem]"
+    },
+    {
+      id: 5,
+      title: "Last of Us UI",
+      shortDescription: "A cinematic and immersive UI website inspired by The Last of Us.",
+      fullDescription: "A visually immersive frontend website inspired by The Last of Us, featuring a cinematic post-apocalyptic design, interactive user interface, responsive layouts, and smooth animations. The project focuses on creating an engaging visual experience using modern web technologies and interactive UI elements.",
+      technologies: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Three.js",
+        "Framer Motion"
+      ],
+      github: "https://github.com/Arnabdas123456/Last-Of-Us-UI",
+      demo: "https://last-of-us-nine.vercel.app/",
+      status: "Production",
+      backdrop: viceOceanDrive,
+      spanClass: "md:col-span-5 min-h-[24rem]"
+    },
+    {
+      id: 6,
+      title: "NORDLYS",
+      tagline: "Where the Northern Lights come alive.",
+      shortDescription: "Where the Northern Lights come alive.",
+      fullDescription: "A procedural Norwegian Aurora Borealis & Arctic winter experience — featuring a reusable React Three Fiber NPM package (nordlys-winter) and an interactive Next.js application inspired by Tromsø, Norway.",
+      technologies: [
+        "React 19",
+        "Next.js 16",
+        "Three.js",
+        "React Three Fiber (R3F)",
+        "Custom GLSL Shaders",
+        "Tailwind CSS",
+        "TypeScript"
+      ],
+      github: "https://github.com/Arnabdas123456/nordlys-winter",
+      demo: "https://www.npmjs.com/package/nordlys-winter?activeTab=readme",
+      githubLabel: "CODE",
+      demoLabel: "VIEW  PACKAGE",
+      status: "Production",
+      backdrop: viceMiamiSunset,
+      spanClass: "md:col-span-7 min-h-[24rem]"
     },
   ];
 
-  const getStatusColor = (status) => {
+  const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Production': return 'text-neon-green';
-      case 'Development': return 'text-electric';
-      case 'Beta': return 'text-accent';
-      default: return 'text-muted-foreground';
+      case 'Production': return 'text-vice-turquoise border-vice-turquoise/60 bg-dark-bg/70';
+      case 'Development': return 'text-vice-orange border-vice-orange/60 bg-dark-bg/70';
+      case 'Beta': return 'text-vice-pink border-vice-pink/60 bg-dark-bg/70';
+      default: return 'text-white/80 border-white/25 bg-dark-bg/70';
     }
   };
 
   return (
-    <section id="projects" className="py-20 px-4 bg-dark-bg">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-display font-bold text-center mb-4 text-neon-green glow-effect">
-          Projects.directory
-        </h2>
+    <section id="projects" className="py-28 px-5 sm:px-8 relative overflow-hidden bg-dark-bg">
+      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-vice-turquoise/40 to-transparent" />
+      <div className="absolute top-1/4 right-0 w-[30rem] h-[30rem] bg-[radial-gradient(circle,hsl(328_96%_62%/0.12)_0%,transparent_70%)] pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-[28rem] h-[28rem] bg-[radial-gradient(circle,hsl(176_86%_50%/0.10)_0%,transparent_70%)] pointer-events-none" />
 
-        <p className="text-center text-muted-foreground font-mono mb-16 max-w-2xl mx-auto">
-          A collection of projects showcasing modern web development and innovative solutions
-        </p>
+      <div className="max-w-6xl mx-auto relative z-10">
+        <div className="text-center mb-16">
+          <div className="w-20 h-1 mx-auto mb-5 rounded-full bg-gradient-to-r from-vice-orange via-vice-pink to-vice-turquoise" />
+          <h2 className="text-5xl md:text-7xl font-display uppercase tracking-wider mb-4 vice-gradient-text">
+            Projects
+          </h2>
+          <p className="text-white/75 font-sans text-base md:text-xl max-w-2xl mx-auto">
+            A collection of projects showcasing modern web development and innovative solutions
+          </p>
+        </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Asymmetric Cinematic Gallery Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-7">
           {projects.map((project, index) => (
             <div
               key={project.id}
-              className="terminal-border rounded-lg p-6 bg-dark-console/50 hover:bg-dark-console/80 transition-all duration-300 group hover:shadow-neon hover:-translate-y-2 cursor-pointer"
               onClick={() => setSelectedProject(project)}
-              style={{
-                animationDelay: `${index * 0.1}s`
-              }}
+              style={{ animationDelay: `${index * 0.08}s` }}
+              className={`relative rounded-3xl overflow-hidden border border-white/15 group cursor-pointer shadow-2xl transition-all duration-500 hover:-translate-y-1.5 hover:border-vice-pink/55 hover:shadow-neon flex flex-col justify-between p-7 ${project.spanClass}`}
             >
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-display font-semibold text-electric">
-                  {project.title}
-                </h3>
-                <span className={`text-xs font-mono px-2 py-1 rounded border ${getStatusColor(project.status)} border-current`}>
+              {/* Background image & cinematic gradient overlay */}
+              <img
+                src={project.backdrop}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-dark-bg via-dark-bg/80 to-dark-bg/35 transition-opacity duration-300" />
+              <div className="absolute inset-0 bg-gradient-to-br from-vice-purple/25 via-transparent to-vice-orange/20 opacity-60 group-hover:opacity-90 transition-opacity duration-300" />
+
+              {/* Top bar: Status */}
+              <div className="relative z-10 flex items-center justify-end">
+                <span className={`text-[11px] font-sans font-semibold uppercase tracking-widest px-3 py-1 rounded-full border backdrop-blur-md ${getStatusColor(project.status)}`}>
                   {project.status}
                 </span>
               </div>
 
-              <p className="text-muted-foreground mb-4 font-mono text-sm leading-relaxed">
-                {project.shortDescription}
-              </p>
+              {/* Bottom content: Title, Description, Tech, Links */}
+              <div className="relative z-10 mt-auto pt-12 space-y-4">
+                <h3 className="text-3xl sm:text-4xl font-display tracking-wide uppercase text-white leading-[1.02] group-hover:text-vice-turquoise transition-colors duration-300 drop-shadow">
+                  {project.title}
+                </h3>
 
-              <div className="space-y-3">
+                <p className="text-white/85 font-sans text-sm leading-relaxed line-clamp-2">
+                  {project.shortDescription}
+                </p>
+
                 <div className="flex flex-wrap gap-2">
                   {project.technologies.slice(0, 3).map((tech) => (
                     <span
                       key={tech}
-                      className="px-2 py-1 text-xs font-mono bg-neon-green/10 text-neon-green rounded border border-neon-green/30"
+                      className="px-2.5 py-1 text-xs font-sans font-medium bg-black/45 backdrop-blur-md text-vice-turquoise rounded-full border border-white/15"
                     >
                       {tech}
                     </span>
                   ))}
                   {project.technologies.length > 3 && (
-                    <span className="px-2 py-1 text-xs font-mono text-muted-foreground">
+                    <span className="px-2 py-1 text-xs font-sans text-white/75">
                       +{project.technologies.length - 3} more
                     </span>
                   )}
                 </div>
 
-                <div className="flex space-x-3 pt-2">
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      window.open(project.github, '_blank');
-                    }}
-                    className="flex items-center space-x-1 text-xs font-mono text-muted-foreground hover:text-neon-green transition-colors duration-200"
+                <div className="flex flex-wrap items-center gap-5 pt-3 border-t border-white/15">
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="flex items-center space-x-1.5 text-xs font-semibold uppercase tracking-wider text-white/85 hover:text-vice-pink transition-colors duration-200"
                   >
-                    <Github size={14} />
-                    <span>Code</span>
-                  </button>
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      window.open(project.demo, '_blank');
-                    }}
-                    className="flex items-center space-x-1 text-xs font-mono text-muted-foreground hover:text-electric transition-colors duration-200"
-                  >
-                    <ExternalLink size={14} />
-                    <span>Demo</span>
-                  </button>
+                    <Github size={15} />
+                    <span>{project.githubLabel ?? "Code"}</span>
+                  </a>
+                  {project.demo && (
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="flex items-center space-x-1.5 text-xs font-semibold uppercase tracking-wider text-white/85 hover:text-vice-turquoise transition-colors duration-200"
+                    >
+                      <ExternalLink size={15} />
+                      <span>{project.demoLabel ?? "Demo"}</span>
+                    </a>
+                  )}
                 </div>
               </div>
-
-              {/* Hover effect overlay */}
-              <div className="absolute inset-0 rounded-lg bg-gradient-to-br from-neon-green/5 to-electric/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Project Modal */}
+      {/* Project Detail Modal */}
       {selectedProject && (
-        <div className="fixed inset-0 bg-dark-bg/90 backdrop-blur-md z-50 flex items-center justify-center p-4">
-          <div className="terminal-border rounded-lg bg-dark-console max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between p-6 border-b border-neon-green/20">
-              <h3 className="text-xl font-display font-semibold text-electric">
-                {selectedProject.title}
-              </h3>
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="project-modal-title"
+          onClick={() => setSelectedProject(null)}
+          className="fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative vice-card rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border-white/20 shadow-[0_25px_80px_rgba(0,0,0,0.9)] overflow-hidden"
+          >
+            {/* Cinematic header banner */}
+            <div className="relative h-44 sm:h-52 w-full overflow-hidden">
+              <img
+                src={selectedProject.backdrop}
+                alt=""
+                aria-hidden="true"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-dark-console via-dark-console/55 to-transparent" />
               <button
                 onClick={() => setSelectedProject(null)}
-                className="text-muted-foreground hover:text-neon-green transition-colors duration-200"
+                aria-label="Close modal"
+                className="absolute top-4 right-4 p-2 rounded-full bg-black/50 backdrop-blur-md text-white/85 hover:text-white hover:bg-black/75 border border-white/15 transition-colors duration-200"
               >
                 <X size={20} />
               </button>
+              <div className="absolute bottom-4 left-6 right-6 flex items-end justify-between gap-4">
+                <h3 id="project-modal-title" className="text-3xl sm:text-4xl font-display tracking-wide uppercase text-white leading-none drop-shadow">
+                  {selectedProject.title}
+                </h3>
+              </div>
             </div>
 
-            <div className="p-6 space-y-6">
-              <div className="flex items-center space-x-4">
-                <span className={`text-sm font-mono px-3 py-1 rounded border ${getStatusColor(selectedProject.status)} border-current`}>
+            <div className="p-6 sm:p-8 space-y-6">
+              <div className="flex flex-wrap items-center gap-4">
+                <span className={`text-xs font-sans font-semibold uppercase tracking-widest px-3 py-1 rounded-full border ${getStatusColor(selectedProject.status)}`}>
                   {selectedProject.status}
                 </span>
+                {selectedProject.tagline && (
+                  <span className="text-sm font-medium text-vice-turquoise">
+                    "{selectedProject.tagline}"
+                  </span>
+                )}
               </div>
 
-              <p className="text-muted-foreground font-mono leading-relaxed">
+              <p className="text-white/85 font-sans text-sm sm:text-base leading-relaxed">
                 {selectedProject.fullDescription}
               </p>
 
               <div>
-                <h4 className="text-lg font-display font-medium text-electric mb-3">
+                <h4 className="text-xl font-display tracking-wider uppercase text-vice-turquoise mb-3">
                   Technologies Used
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {selectedProject.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="px-3 py-2 text-sm font-mono bg-neon-green/10 text-neon-green rounded border border-neon-green/30"
+                      className="px-3.5 py-1.5 text-xs font-sans font-medium bg-white/5 text-white rounded-full border border-white/15"
                     >
                       {tech}
                     </span>
@@ -174,23 +319,21 @@ const Projects = () => {
                 </div>
               </div>
 
-              <div className="flex space-x-4 pt-4">
-                <Button
-                  variant="neon"
-                  onClick={() => window.open(selectedProject.github, '_blank')}
-                  className="flex items-center space-x-2"
-                >
-                  <Github size={16} />
-                  <span>View Code</span>
+              <div className="flex flex-wrap gap-4 pt-4 border-t border-white/10">
+                <Button variant="neon" asChild>
+                  <a href={selectedProject.github} target="_blank" rel="noopener noreferrer">
+                    <Github size={16} />
+                    <span>{selectedProject.githubLabel ?? "View Code"}</span>
+                  </a>
                 </Button>
-                <Button
-                  variant="electric"
-                  onClick={() => window.open(selectedProject.demo, '_blank')}
-                  className="flex items-center space-x-2"
-                >
-                  <ExternalLink size={16} />
-                  <span>Live Demo</span>
-                </Button>
+                {selectedProject.demo && (
+                  <Button variant="electric" asChild>
+                    <a href={selectedProject.demo} target="_blank" rel="noopener noreferrer">
+                      <ExternalLink size={16} />
+                      <span>{selectedProject.demoLabel ?? "Live Demo"}</span>
+                    </a>
+                  </Button>
+                )}
               </div>
             </div>
           </div>

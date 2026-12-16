@@ -1,69 +1,76 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Hacker-themed design system with neon green accents and dark aesthetics */
+/* GTA VI / Vice City-inspired cinematic design system */
 
 @layer base {
   :root {
-    /* Dark hacker theme colors - all HSL */
-    --background: 0 0% 4%;
-    --foreground: 120 100% 85%;
+    /* Deep twilight Vice City palette - HSL */
+    --background: 260 38% 6%;
+    --foreground: 30 35% 96%;
 
-    --card: 0 0% 6%;
-    --card-foreground: 120 100% 85%;
+    --card: 264 34% 10%;
+    --card-foreground: 30 35% 96%;
 
-    --popover: 0 0% 8%;
-    --popover-foreground: 120 100% 85%;
+    --popover: 264 36% 9%;
+    --popover-foreground: 30 35% 96%;
 
-    /* Neon green primary */
-    --primary: 120 100% 50%;
-    --primary-foreground: 0 0% 4%;
+    /* Hot pink primary */
+    --primary: 328 96% 62%;
+    --primary-foreground: 260 40% 6%;
 
-    /* Dark secondary */
-    --secondary: 0 0% 12%;
-    --secondary-foreground: 120 100% 85%;
+    /* Dusk violet secondary */
+    --secondary: 266 28% 15%;
+    --secondary-foreground: 30 35% 96%;
 
-    --muted: 0 0% 8%;
-    --muted-foreground: 120 30% 60%;
+    --muted: 264 26% 13%;
+    --muted-foreground: 268 18% 72%;
 
-    --accent: 180 100% 50%;
-    --accent-foreground: 0 0% 4%;
+    /* Turquoise accent */
+    --accent: 176 86% 50%;
+    --accent-foreground: 260 40% 6%;
 
-    --destructive: 0 100% 50%;
+    --destructive: 0 85% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 120 30% 20%;
-    --input: 0 0% 10%;
-    --ring: 120 100% 50%;
+    --border: 280 30% 24%;
+    --input: 264 30% 12%;
+    --ring: 328 96% 62%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
 
-    /* Hacker-specific colors */
-    --neon-green: 120 100% 50%;
-    --neon-green-glow: 120 100% 50%;
-    --electric-blue: 195 100% 50%;
-    --terminal-green: 120 100% 25%;
-    --dark-bg: 0 0% 4%;
-    --darker-bg: 0 0% 2%;
-    --console-bg: 0 0% 6%;
+    /* Vice City theme tokens */
+    --vice-pink: 328 96% 62%;
+    --vice-orange: 22 96% 58%;
+    --vice-gold: 40 98% 64%;
+    --vice-turquoise: 176 86% 50%;
+    --vice-purple: 274 82% 62%;
 
-    /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(120 100% 50%), hsl(120 100% 35%));
-    --gradient-dark: linear-gradient(135deg, hsl(0 0% 4%), hsl(0 0% 8%));
-    --gradient-glow: linear-gradient(135deg, hsl(120 100% 50% / 0.1), hsl(195 100% 50% / 0.1));
+    /* Legacy variable aliases mapped to Vice City palette */
+    --neon-green: 328 96% 62%;
+    --neon-green-glow: 328 96% 62%;
+    --electric-blue: 176 86% 50%;
+    --terminal-green: 274 82% 45%;
+    --dark-bg: 260 38% 6%;
+    --darker-bg: 258 45% 4%;
+    --console-bg: 264 34% 10%;
 
-    /* Shadows and effects */
-    --shadow-neon: 0 0 20px hsl(120 100% 50% / 0.5);
-    --shadow-neon-strong: 0 0 30px hsl(120 100% 50% / 0.8);
-    --shadow-electric: 0 0 20px hsl(195 100% 50% / 0.4);
-    --glow-text: 0 0 10px hsl(120 100% 50% / 0.8);
+    /* Cinematic gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(22 96% 58%), hsl(328 96% 62%), hsl(274 82% 62%));
+    --gradient-dark: linear-gradient(180deg, hsl(258 45% 4%) 0%, hsl(264 38% 8%) 50%, hsl(258 45% 4%) 100%);
+    --gradient-glow: linear-gradient(135deg, hsl(328 96% 62% / 0.14), hsl(176 86% 50% / 0.12));
 
-    /* Animation durations */
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-glow: all 0.2s ease-in-out;
+    /* Shadows & glows */
+    --shadow-neon: 0 10px 30px -10px hsl(328 96% 62% / 0.45);
+    --shadow-neon-strong: 0 14px 40px -8px hsl(328 96% 62% / 0.7);
+    --shadow-electric: 0 10px 30px -10px hsl(176 86% 50% / 0.45);
+    --glow-text: 0 0 24px hsl(328 96% 62% / 0.45);
+
+    --transition-smooth: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    --transition-glow: all 0.25s ease-out;
   }
 }
 
@@ -72,42 +79,50 @@
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-background text-foreground font-mono antialiased;
-    background: linear-gradient(135deg, hsl(0 0% 2%) 0%, hsl(0 0% 4%) 50%, hsl(0 0% 2%) 100%);
+    @apply bg-background text-foreground font-sans antialiased selection:bg-vice-pink/30 selection:text-white;
+    background: radial-gradient(circle at 15% 10%, hsl(274 60% 14% / 0.55), transparent 45%),
+      radial-gradient(circle at 85% 25%, hsl(328 70% 18% / 0.35), transparent 45%),
+      linear-gradient(180deg, hsl(258 45% 4%) 0%, hsl(260 38% 6%) 50%, hsl(258 45% 4%) 100%);
     min-height: 100vh;
   }
 
-  /* Custom scrollbar */
+  /* Custom Vice City scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
   }
 
   ::-webkit-scrollbar-track {
-    background: hsl(0 0% 6%);
+    background: hsl(258 45% 4%);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: hsl(120 100% 50%);
-    border-radius: 4px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: hsl(120 100% 60%);
+    background: linear-gradient(180deg, hsl(22 96% 58%), hsl(328 96% 62%), hsl(176 86% 50%));
+    border-radius: 9999px;
   }
 }
 
 @layer components {
+  /* Vice City editorial typography & gradients */
+  .vice-gradient-text {
+    background: linear-gradient(110deg, hsl(40 98% 70%) 0%, hsl(22 96% 60%) 35%, hsl(328 96% 65%) 70%, hsl(176 86% 58%) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 
-  /* Hacker text effects */
   .text-neon {
-    color: hsl(var(--neon-green));
+    color: hsl(var(--vice-pink));
     text-shadow: var(--glow-text);
   }
 
   .text-electric {
-    color: hsl(var(--electric-blue));
-    text-shadow: 0 0 10px hsl(195 100% 50% / 0.6);
+    color: hsl(var(--vice-turquoise));
+    text-shadow: 0 0 18px hsl(176 86% 50% / 0.4);
   }
 
   .glow-effect {
@@ -119,43 +134,48 @@
     box-shadow: var(--shadow-neon-strong);
   }
 
-  /* Terminal styling */
+  /* Glassmorphic Vice City card frame (compositor-friendly without heavy scroll blur) */
+  .vice-card {
+    border: 1px solid hsl(328 70% 60% / 0.22);
+    background: linear-gradient(145deg, hsl(264 36% 11% / 0.94), hsl(260 38% 7% / 0.96));
+    box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.75), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  }
+
   .terminal-border {
-    border: 1px solid hsl(var(--neon-green));
-    background: hsl(var(--console-bg));
+    border: 1px solid hsl(328 70% 60% / 0.25);
+    background: linear-gradient(145deg, hsl(264 36% 12% / 0.85), hsl(260 38% 7% / 0.92));
+    box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.7), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
   }
 
   .console-text {
     font-family: 'JetBrains Mono', monospace;
-    color: hsl(var(--neon-green));
+    color: hsl(var(--vice-turquoise));
   }
 
-  /* Animated backgrounds */
   .bg-gradient-animated {
-    background: var(--gradient-dark);
-    background-size: 200% 200%;
-    animation: gradientShift 8s ease infinite;
+    background: linear-gradient(135deg, hsl(258 45% 4%), hsl(274 42% 11%), hsl(328 45% 12%), hsl(258 45% 4%));
+    background-size: 220% 220%;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: gradientShift 14s ease infinite;
+    }
   }
 
   @keyframes gradientShift {
-
     0%,
     100% {
       background-position: 0% 50%;
     }
-
     50% {
       background-position: 100% 50%;
     }
   }
 }
 
-@layer base {
-  * {
-    @apply border-border;
-  }
-
-  body {
-    @apply bg-background text-foreground;
-  }
+/* Modal scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
 }

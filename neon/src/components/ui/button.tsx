@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold tracking-wide ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -16,19 +16,19 @@ const buttonVariants = cva(
           "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
+        ghost: "hover:bg-white/10 hover:text-vice-turquoise",
         link: "text-primary underline-offset-4 hover:underline",
-        // Hacker-themed variants
-        neon: "bg-transparent border-2 border-neon-green text-neon-green hover:bg-neon-green hover:text-dark-bg shadow-neon hover:shadow-neon-strong transition-all duration-300 font-mono",
-        electric: "bg-transparent border-2 border-neon-blue text-neon-blue hover:bg-neon-blue hover:text-dark-bg shadow-electric transition-all duration-300 font-mono",
-        terminal: "bg-dark-console border border-neon-green text-neon-green hover:bg-neon-green hover:text-dark-bg font-mono shadow-md hover:shadow-neon transition-all duration-300",
-        glow: "bg-gradient-to-r from-neon-green/20 to-neon-blue/20 border border-neon-green text-neon-green hover:from-neon-green/30 hover:to-neon-blue/30 hover:shadow-neon-strong transition-all duration-300 font-mono",
+        // GTA VI / Vice City-inspired variants
+        neon: "bg-gradient-to-r from-vice-orange via-vice-pink to-vice-purple text-white border border-white/20 shadow-neon hover:shadow-neon-strong hover:-translate-y-0.5",
+        electric: "bg-dark-console/70 backdrop-blur-md border border-vice-turquoise/60 text-vice-turquoise hover:bg-vice-turquoise hover:text-dark-bg shadow-electric hover:-translate-y-0.5",
+        terminal: "bg-dark-console/80 backdrop-blur-md border border-vice-pink/40 text-foreground hover:border-vice-pink hover:text-vice-pink shadow-md hover:shadow-neon",
+        glow: "bg-gradient-to-r from-vice-pink/20 to-vice-turquoise/20 border border-vice-pink/50 text-white hover:from-vice-pink/35 hover:to-vice-turquoise/35 hover:shadow-neon-strong",
       },
       size: {
-        default: "h-10 px-4 py-2",
-        sm: "h-9 rounded-md px-3",
-        lg: "h-11 rounded-md px-8",
-        icon: "h-10 w-10",
+        default: "h-10 px-5 py-2",
+        sm: "h-9 rounded-full px-4 text-xs",
+        lg: "h-12 rounded-full px-8 text-base",
+        icon: "h-10 w-10 rounded-full",
       },
     },
     defaultVariants: {

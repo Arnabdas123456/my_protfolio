@@ -12,7 +12,7 @@ const Contact = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleInputChange = (e: any) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({
       ...prev,
@@ -25,22 +25,17 @@ const Contact = () => {
     setIsSubmitting(true);
 
     try {
-      const form = new FormData();
-      form.append("name", formData.name);
-      form.append("email", formData.email);
-      form.append("message", formData.message);
-
-      // Optional: disable captcha & pick template
-      form.append("_captcha", "false");
-      form.append("_template", "box");
-
       const response = await fetch("https://formsubmit.co/ajax/arnabdas9575@gmail.com", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          _captcha: "false",
+          _template: "box",
+        }),
       });
 
       const result = await response.json();
@@ -79,48 +74,53 @@ const Contact = () => {
   const socialLinks = [
     { icon: Github, label: "GitHub", href: "https://github.com/Arnabdas123456" },
     { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/arnab-das-42204b265/" },
-    { icon: Instagram, label: "Instagram", href: "https://www.instagram.com/a_r_n_a_b_d_a_s_2k25/" },
+    { icon: Instagram, label: "Instagram", href: "https://www.instagram.com/its_arnab_dev_/" },
   ];
 
   return (
-    <section id="contact" className="py-20 px-4 bg-dark-darker">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-display font-bold text-center mb-4 text-neon-green glow-effect">
-          Contact.connect()
-        </h2>
+    <section id="contact" className="py-28 px-5 sm:px-8 relative overflow-hidden bg-dark-darker">
+      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-vice-orange/40 to-transparent" />
+      <div className="absolute bottom-0 right-1/4 w-[28rem] h-[28rem] bg-[radial-gradient(circle,hsl(274_82%_62%/0.14)_0%,transparent_70%)] pointer-events-none" />
 
-        <p className="text-center text-muted-foreground font-mono mb-16 max-w-2xl mx-auto">
-          Ready to bring your ideas to life? Let's start a conversation.
-        </p>
+      <div className="max-w-6xl mx-auto relative z-10">
+        <div className="text-center mb-16">
+          <div className="w-20 h-1 mx-auto mb-5 rounded-full bg-gradient-to-r from-vice-orange via-vice-pink to-vice-turquoise" />
+          <h2 className="text-5xl md:text-7xl font-display uppercase tracking-wider mb-4 vice-gradient-text">
+            Contact
+          </h2>
+          <p className="text-white/75 font-sans text-base md:text-xl max-w-2xl mx-auto">
+            Ready to bring your ideas to life? Let's start a conversation.
+          </p>
+        </div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
+        <div className="grid lg:grid-cols-12 gap-10">
           {/* Contact Information */}
-          <div className="space-y-8">
-            <div className="terminal-border rounded-lg p-6 bg-dark-console/50">
-              <h3 className="text-xl font-display font-semibold text-electric mb-6">
+          <div className="lg:col-span-5 space-y-6">
+            <div className="vice-card rounded-3xl p-7">
+              <h3 className="text-3xl font-display tracking-wider uppercase text-vice-turquoise mb-6">
                 Get In Touch
               </h3>
 
-              <div className="space-y-4">
+              <div className="space-y-3">
                 {contactInfo.map((item) => (
-                  <a
+                  <div
                     key={item.label}
-                    className="flex items-center space-x-4 p-3 rounded-lg hover:bg-neon-green/10 transition-colors duration-300 group"
+                    className="flex items-center space-x-4 p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-vice-pink/35 hover:bg-white/[0.06] transition-all duration-300 group"
                   >
-                    <div className="p-2 rounded-lg bg-neon-green/10 group-hover:bg-neon-green/20 transition-colors duration-300">
-                      <item.icon className="w-5 h-5 text-neon-green" />
+                    <div className="p-3 rounded-xl bg-gradient-to-br from-vice-orange/20 to-vice-pink/20 border border-white/10 group-hover:scale-105 transition-transform duration-300">
+                      <item.icon className="w-5 h-5 text-vice-pink group-hover:text-vice-turquoise transition-colors duration-300" />
                     </div>
                     <div>
-                      <p className="text-sm text-muted-foreground font-mono">{item.label}</p>
-                      <p className="text-foreground font-mono">{item.value}</p>
+                      <p className="text-[11px] uppercase tracking-[0.2em] text-white/55 font-semibold">{item.label}</p>
+                      <p className="text-white font-sans text-sm sm:text-base">{item.value}</p>
                     </div>
-                  </a>
+                  </div>
                 ))}
               </div>
             </div>
 
-            <div className="terminal-border rounded-lg p-6 bg-dark-console/50">
-              <h3 className="text-xl font-display font-semibold text-electric mb-6">
+            <div className="vice-card rounded-3xl p-7">
+              <h3 className="text-3xl font-display tracking-wider uppercase text-vice-orange mb-6">
                 Connect Online
               </h3>
 
@@ -131,47 +131,22 @@ const Contact = () => {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-3 rounded-lg bg-neon-green/10 hover:bg-neon-green/20 transition-all duration-300 hover:shadow-neon group"
+                    aria-label={social.label}
+                    className="p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-vice-turquoise/60 hover:bg-vice-turquoise/10 transition-all duration-300 hover:shadow-electric group"
                   >
-                    <social.icon className="w-5 h-5 text-neon-green group-hover:scale-110 transition-transform duration-300" />
+                    <social.icon className="w-5 h-5 text-vice-pink group-hover:text-vice-turquoise group-hover:scale-110 transition-all duration-300" />
                   </a>
                 ))}
               </div>
             </div>
-
-            {/* <div className="terminal-border rounded-lg p-6 bg-dark-console/50">
-                <h3 className="text-xl font-display font-semibold text-electric mb-4">
-                  Current Status
-                </h3>
-                <div className="flex items-center space-x-3">
-                  <div className="w-3 h-3 bg-neon-green rounded-full animate-pulse"></div>
-                  <span className="text-neon-green font-mono text-sm">
-                    Available for new projects
-                  </span>
-                </div>
-                <p className="text-muted-foreground font-mono text-sm mt-2">
-                  Response time: Usually within 24 hours
-                </p>
-              </div> */}
           </div>
 
           {/* Contact Form */}
-          <div className="terminal-border rounded-lg p-6 bg-dark-console/50">
-            <div className="flex items-center mb-6">
-              <div className="flex space-x-2">
-                <div className="w-3 h-3 rounded-full bg-red-500"></div>
-                <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-                <div className="w-3 h-3 rounded-full bg-neon-green"></div>
-              </div>
-              <div className="ml-4 text-xs text-muted-foreground font-mono">
-                contact-form.tsx
-              </div>
-            </div>
-
+          <div className="lg:col-span-7 vice-card rounded-3xl p-7 sm:p-9">
             <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid md:grid-cols-2 gap-4">
+              <div className="grid md:grid-cols-2 gap-5">
                 <div>
-                  <label className="block text-sm font-mono text-neon-green mb-2">
+                  <label className="block text-xs uppercase tracking-[0.2em] font-semibold text-vice-turquoise mb-2.5">
                     Name
                   </label>
                   <input
@@ -180,12 +155,12 @@ const Contact = () => {
                     value={formData.name}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 bg-dark-bg border border-neon-green/30 rounded-lg text-foreground font-mono focus:border-neon-green focus:outline-none focus:shadow-neon transition-all duration-300"
+                    className="w-full px-4 py-3.5 bg-black/35 border border-white/15 rounded-2xl text-white font-sans text-sm focus:border-vice-pink focus:outline-none focus:ring-2 focus:ring-vice-pink/25 transition-all duration-300"
                     placeholder="your name"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-mono text-neon-green mb-2">
+                  <label className="block text-xs uppercase tracking-[0.2em] font-semibold text-vice-turquoise mb-2.5">
                     Email
                   </label>
                   <input
@@ -194,14 +169,14 @@ const Contact = () => {
                     value={formData.email}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-3 bg-dark-bg border border-neon-green/30 rounded-lg text-foreground font-mono focus:border-neon-green focus:outline-none focus:shadow-neon transition-all duration-300"
+                    className="w-full px-4 py-3.5 bg-black/35 border border-white/15 rounded-2xl text-white font-sans text-sm focus:border-vice-pink focus:outline-none focus:ring-2 focus:ring-vice-pink/25 transition-all duration-300"
                     placeholder="enter your email"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-mono text-neon-green mb-2">
+                <label className="block text-xs uppercase tracking-[0.2em] font-semibold text-vice-turquoise mb-2.5">
                   Message
                 </label>
                 <textarea
@@ -210,7 +185,7 @@ const Contact = () => {
                   onChange={handleInputChange}
                   required
                   rows={6}
-                  className="w-full px-4 py-3 bg-dark-bg border border-neon-green/30 rounded-lg text-foreground font-mono focus:border-neon-green focus:outline-none focus:shadow-neon transition-all duration-300 resize-none"
+                  className="w-full px-4 py-3.5 bg-black/35 border border-white/15 rounded-2xl text-white font-sans text-sm focus:border-vice-pink focus:outline-none focus:ring-2 focus:ring-vice-pink/25 transition-all duration-300 resize-none"
                   placeholder="enter your message..."
                 />
               </div>
@@ -220,11 +195,11 @@ const Contact = () => {
                 variant="neon"
                 size="lg"
                 disabled={isSubmitting}
-                className="w-full flex items-center justify-center space-x-2 disabled:opacity-50"
+                className="w-full"
               >
                 {isSubmitting ? (
                   <>
-                    <div className="w-4 h-4 border-2 border-dark-bg border-t-transparent rounded-full animate-spin"></div>
+                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
                     <span>Sending...</span>
                   </>
                 ) : (

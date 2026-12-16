@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#140826" />
+      <stop offset="100%" stop-color="#07030f" />
+    </linearGradient>
+    <linearGradient id="sunsetGrad" x1="12" y1="8" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff8a2b" />
+      <stop offset="48%" stop-color="#fb3fa1" />
+      <stop offset="100%" stop-color="#7c3aed" />
+    </linearGradient>
+    <linearGradient id="viGrad" x1="16" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="65%" stop-color="#ffe4f2" />
+      <stop offset="100%" stop-color="#14f1d9" />
+    </linearGradient>
+  </defs>
+
+  <!-- Dark twilight square backdrop -->
+  <rect width="64" height="64" rx="14" fill="url(#bgGrad)" />
+
+  <!-- Sunset glow disc -->
+  <circle cx="32" cy="31" r="21" fill="url(#sunsetGrad)" />
+
+  <!-- Stylish Roman numeral VI-inspired symbol -->
+  <path
+    d="M15 19H22.5L28 36.5L33.5 19H41L31.5 46H24.5L15 19Z"
+    fill="url(#viGrad)"
+  />
+  <rect x="43" y="19" width="6.5" height="27" rx="1.5" fill="url(#viGrad)" />
+
+  <!-- Palm tree silhouettes at bottom corners -->
+  <path
+    d="M6 56C8 48 11 43 13 40C10 41 7 42 5 44C7 40 10 38 14 38C12 35 10 33 7 32C11 32 14 34 16 37C17 34 19 32 22 31C19 34 17 36 16 39C19 38 22 39 24 41C20 40 17 41 15 43C13 47 11 52 10 56H6Z"
+    fill="#090414"
+  />
+  <path
+    d="M58 56C56 49 53 45 51 42C54 43 57 44 59 46C57 42 54 40 50 40C52 37 54 35 57 34C53 34 50 36 48 39C47 36 45 34 42 33C45 36 47 38 48 41C45 40 42 41 40 43C44 42 47 43 49 45C51 48 53 52 54 56H58Z"
+    fill="#090414"
+  />
+</svg>
