@@ -16,8 +16,10 @@ interface Project {
   technologies: string[];
   github: string;
   demo?: string;
+  npm?: string;
   githubLabel?: string;
   demoLabel?: string;
+  npmLabel?: string;
   status: string;
   backdrop: string;
   spanClass: string;
@@ -132,9 +134,10 @@ const Projects = () => {
         "TypeScript"
       ],
       github: "https://github.com/Arnabdas123456/nordlys-winter",
-      demo: "https://www.npmjs.com/package/nordlys-winter?activeTab=readme",
+      demo: "https://nordlys-winter.netlify.app/",
+      npm: "https://www.npmjs.com/package/nordlys-winter?activeTab=readme",
       githubLabel: "CODE",
-      demoLabel: "VIEW  PACKAGE",
+      npmLabel: "VIEW  PACKAGE",
       status: "Production",
       backdrop: viceMiamiSunset,
       spanClass: "md:col-span-7 min-h-[24rem]"
@@ -244,6 +247,18 @@ const Projects = () => {
                       <span>{project.demoLabel ?? "Demo"}</span>
                     </a>
                   )}
+                  {project.npm && (
+                    <a
+                      href={project.npm}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="flex items-center space-x-1.5 text-xs font-semibold uppercase tracking-wider text-white/85 hover:text-vice-orange transition-colors duration-200"
+                    >
+                      <ExternalLink size={15} />
+                      <span>{project.npmLabel ?? "Package"}</span>
+                    </a>
+                  )}
                 </div>
               </div>
             </div>
@@ -331,6 +346,14 @@ const Projects = () => {
                     <a href={selectedProject.demo} target="_blank" rel="noopener noreferrer">
                       <ExternalLink size={16} />
                       <span>{selectedProject.demoLabel ?? "Live Demo"}</span>
+                    </a>
+                  </Button>
+                )}
+                {selectedProject.npm && (
+                  <Button variant="terminal" asChild>
+                    <a href={selectedProject.npm} target="_blank" rel="noopener noreferrer">
+                      <ExternalLink size={16} />
+                      <span>{selectedProject.npmLabel ?? "NPM Package"}</span>
                     </a>
                   </Button>
                 )}
